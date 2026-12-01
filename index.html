@@ -3,31 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>JavaScript Теория | Стиль CSS Grid презентации</title>
+    <title>JavaScript. Теория</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #eee;
+            background: #dceeff;
+            color: #12263f;
             overflow: hidden;
             height: 100vh;
         }
 
-        /* Контейнер презентации (слайдер) */
-        .presentation-container {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
+        .presentation-container { position: relative; width: 100%; height: 100%; overflow: hidden; }
 
-        /* Горизонтальные слайды */
         .slides {
             display: flex;
             width: 100%;
@@ -35,44 +24,63 @@
             transition: transform 0.5s ease-in-out;
         }
 
+        .slide-input {
+            width: 56px;
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(23, 78, 133, 0.45);
+            color: #17324f;
+            font-size: 0.9rem;
+            font-family: inherit;
+            text-align: center;
+            outline: none;
+            cursor: text;
+            -moz-appearance: textfield;
+        }
+
+        .slide-input:focus {
+            border-bottom: 1px solid #2196f3;
+            background: rgba(33, 150, 243, 0.10);
+            border-radius: 6px 6px 0 0;
+        }
+
+        .slide-input::-webkit-outer-spin-button,
+        .slide-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
         .slide {
             min-width: 100%;
             height: 100%;
-            overflow-y: auto;
+            overflow: hidden;
             padding: 3rem 4rem;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background: linear-gradient(135deg, #eaf6ff, #cfe8ff, #e3f2fd);
             scrollbar-width: thin;
+            scrollbar-color: #7cb8e8 #dbeaf8;
         }
 
-        .slide::-webkit-scrollbar {
-            width: 8px;
-        }
+        .slide::-webkit-scrollbar { width: 8px; }
+        .slide::-webkit-scrollbar-track { background: #dbeaf8; }
+        .slide::-webkit-scrollbar-thumb { background: #7cb8e8; border-radius: 10px; }
 
-        .slide::-webkit-scrollbar-track {
-            background: #2d2d44;
-        }
-
-        .slide::-webkit-scrollbar-thumb {
-            background: #6c63ff;
-            border-radius: 10px;
-        }
-
-        /* Карточка содержимого (blur + стекло) */
         .slide-content {
             max-width: 1200px;
+            max-height: 100%;
+            overflow-y: auto;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.75);
             backdrop-filter: blur(8px);
             border-radius: 32px;
             padding: 2.5rem;
-            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(23, 78, 133, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.9);
         }
 
-        /* Типографика в стиле grid */
+        .slide-content::-webkit-scrollbar { width: 8px; }
+        .slide-content::-webkit-scrollbar-track { background: #dbeaf8; border-radius: 10px; }
+        .slide-content::-webkit-scrollbar-thumb { background: #7cb8e8; border-radius: 10px; }
+
         h1 {
             font-size: 3.5rem;
-            background: linear-gradient(135deg, #fff, #a0a0ff);
+            background: linear-gradient(135deg, #0d47a1, #42a5f5);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -82,95 +90,58 @@
 
         h2 {
             font-size: 2.2rem;
-            color: #ffd966;
-            border-left: 6px solid #6c63ff;
+            color: #0d47a1;
+            border-left: 6px solid #2196f3;
             padding-left: 20px;
             margin: 1.5rem 0 1rem 0;
         }
 
-        h3 {
-            font-size: 1.6rem;
-            color: #ddd;
-            margin: 1rem 0 0.8rem;
-        }
+        h3 { font-size: 1.6rem; color: #173a5e; margin: 1rem 0 0.8rem; }
 
-        .title-slide h1 {
-            font-size: 4.5rem;
-            text-align: center;
-            margin-top: 2rem;
-        }
+        .title-slide h1 { font-size: 4.5rem; text-align: center; margin-top: 2rem; }
+        .title-slide .sub { text-align: center; font-size: 1.5rem; color: #43617f; margin-top: 1rem; }
 
-        .title-slide .sub {
-            text-align: center;
-            font-size: 1.5rem;
-            color: #ccc;
-            margin-top: 1rem;
-        }
+        p, li { font-size: 1.2rem; line-height: 1.5; margin-bottom: 0.75rem; color: #17324f; }
+        ul, .code-block { margin: 1rem 0 1rem 1.5rem; }
+        li { margin-bottom: 0.5rem; }
 
-        p, li {
-            font-size: 1.2rem;
-            line-height: 1.5;
-            margin-bottom: 0.75rem;
-            color: #f0f0f0;
-        }
-
-        ul, .code-block {
-            margin: 1rem 0 1rem 1.5rem;
-        }
-
-        li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* Кодовые блоки — как в grid презентации */
-        .code-block {
-            background: #0a0a1a;
+        .code-block, pre {
+            background: #ffffff;
             padding: 1rem;
             border-radius: 16px;
             font-family: 'Courier New', monospace;
             font-size: 1rem;
-            border-left: 4px solid #6c63ff;
+            border-left: 4px solid #2196f3;
             overflow-x: auto;
             white-space: pre-wrap;
             word-break: break-word;
             margin: 1rem 0;
-        }
-
-        pre {
-            background: #0a0a1a;
-            padding: 1rem;
-            border-radius: 16px;
-            font-family: 'Courier New', monospace;
-            font-size: 1rem;
-            border-left: 4px solid #6c63ff;
-            overflow-x: auto;
-            white-space: pre-wrap;
-            word-break: break-word;
-            margin: 1rem 0;
-            color: #e0e0e0;
+            color: #12314f;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.08);
         }
 
         code {
             font-family: 'Courier New', monospace;
-            background: rgba(108, 99, 255, 0.2);
+            background: rgba(33, 150, 243, 0.15);
+            color: #0b3f6b;
             padding: 0.2rem 0.4rem;
             border-radius: 8px;
             font-size: 0.95rem;
         }
 
         .badge {
-            background: #6c63ff;
+            background: #2196f3;
+            color: #fff;
             padding: 0.2rem 0.8rem;
             border-radius: 30px;
             display: inline-block;
             font-size: 0.9rem;
-            margin-bottom: 1rem;
+            margin: 0 0.25rem 1rem 0.25rem;
         }
 
-        /* Демо-сетки и карточки */
         .grid-demo {
             display: grid;
-            background: #2d2d44;
+            background: #dcecfb;
             gap: 12px;
             padding: 16px;
             border-radius: 24px;
@@ -180,21 +151,16 @@
         }
 
         .grid-demo > div {
-            background: #6c63ff;
+            background: #2196f3;
+            color: #fff;
             padding: 1rem;
             border-radius: 16px;
             transition: all 0.2s;
         }
 
-        .two-col {
-            grid-template-columns: 1fr 1fr;
-        }
+        .two-col { grid-template-columns: 1fr 1fr; }
+        .three-col { grid-template-columns: repeat(3, 1fr); }
 
-        .three-col {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        /* Специальные карточки внутри слайдов */
         .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -203,32 +169,32 @@
         }
 
         .card {
-            background: rgba(10, 10, 30, 0.7);
+            background: rgba(255, 255, 255, 0.85);
             border-radius: 24px;
             padding: 1.2rem;
-            border: 1px solid rgba(108, 99, 255, 0.4);
-            backdrop-filter: blur(4px);
+            border: 1px solid rgba(33, 150, 243, 0.35);
+            box-shadow: 0 8px 20px rgba(23, 78, 133, 0.08);
         }
 
         .card h3 {
             margin-top: 0;
-            color: #a0a0ff;
+            color: #0d47a1;
         }
 
         .example-block {
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(33, 150, 243, 0.08);
             border-radius: 20px;
             padding: 1rem 1.5rem;
             margin: 1.2rem 0;
-            border-left: 3px solid #6c63ff;
+            border-left: 4px solid #2196f3;
         }
 
         hr {
-            border-color: rgba(108, 99, 255, 0.4);
+            border: none;
+            border-top: 1px solid rgba(33, 150, 243, 0.3);
             margin: 1.5rem 0;
         }
 
-        /* Навигация */
         .nav-controls {
             position: fixed;
             bottom: 25px;
@@ -238,8 +204,8 @@
             z-index: 100;
         }
 
-        button {
-            background: rgba(108, 99, 255, 0.8);
+        .nav-btn {
+            background: rgba(33, 150, 243, 0.92);
             border: none;
             color: white;
             font-size: 1.4rem;
@@ -249,45 +215,34 @@
             cursor: pointer;
             backdrop-filter: blur(8px);
             transition: 0.2s;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.25);
         }
 
-        button:hover {
-            background: #8b84ff;
-            transform: scale(1.02);
-        }
+        .nav-btn:hover { background: #1976d2; transform: scale(1.02); }
 
         .slide-number {
             position: fixed;
             bottom: 25px;
             left: 25px;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(255, 255, 255, 0.85);
+            color: #17324f;
             padding: 8px 18px;
             border-radius: 40px;
             font-size: 0.9rem;
             backdrop-filter: blur(4px);
             z-index: 100;
+            box-shadow: 0 4px 12px rgba(23, 78, 133, 0.15);
         }
 
         @media (max-width: 700px) {
-            .slide {
-                padding: 1.5rem;
-            }
-            .slide-content {
-                padding: 1.5rem;
-            }
-            h1 {
-                font-size: 2.2rem;
-            }
-            h2 {
-                font-size: 1.5rem;
-            }
-            p, li {
-                font-size: 1rem;
-            }
-            pre, .code-block {
-                font-size: 0.8rem;
-            }
+            .slide-input { width: 40px; font-size: 0.8rem; }
+            .slide { padding: 1.5rem; }
+            .slide-content { padding: 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            p, li { font-size: 1rem; }
+            pre, .code-block { font-size: 0.8rem; }
+            .two-col, .three-col { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -298,20 +253,35 @@
         <!-- Слайд 1: Титульный JavaScript -->
         <div class="slide title-slide">
             <div class="slide-content">
-                <h1>📜 JavaScript. Теория</h1>
+                <h1>📜 JavaScript</h1>
                 <div class="sub">Основы языка: переменные, комментарии, консоль, let/const</div>
                 <div style="margin-top: 3rem; text-align: center;">
-                    <span class="badge">Мощный язык</span>
-                    <span class="badge">Веб-интерактивность</span>
+                    <span class="badge">Андрейчук О.Н.</span>
+                    <span class="badge">Интеллектуальная веб-разработка</span>
                 </div>
                 <p style="margin-top: 3rem; text-align: center;">← →  или кнопки для навигации</p>
             </div>
         </div>
-
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🎯 Цель и задачи занятия</h2>
+                <div class="example-block">
+                    <p><strong>Цель:</strong> сформировать базовое представление о синтаксисе JavaScript и выработать практические навыки объявления, изменения и вывода данных с использованием переменных.</p>
+                </div>
+                <h3>Задачи:</h3>
+                <ul>
+                    <li>★ определить способы подключения и запуска JavaScript-кода в браузере, HTML-документе и среде выполнения;</li>
+                    <li>★ освоить применение однострочных и многострочных комментариев для документирования и отладки кода;</li>
+                    <li>★ изучить правила именования идентификаторов и научиться корректно объявлять переменные с помощью <code>let</code> и <code>const</code>;</li>
+                    <li>★ рассмотреть базовые примитивные типы данных (<code>number</code>, <code>string</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>) и научиться определять их назначение;</li>
+                    <li>★ закрепить теоретический материал на практике, написав первый скрипт и организовав интерактивный ввод данных через <code>prompt()</code>.</li>
+                </ul>
+            </div>
+        </div>
         <!-- Слайд 2: Куда писать код? -->
         <div class="slide">
             <div class="slide-content">
-                <h2>📝 Куда писать JavaScript-код?</h2>
+                <h2>📝 JavaScript-код</h2>
                 <div class="card-grid">
                     <div class="card">
                         <h3>🧪 1. Консоль браузера</h3>
@@ -330,7 +300,7 @@
                     </div>
                 </div>
                 <div class="example-block">
-                    <p>⭐ <strong>Совет:</strong> используй VS Code </p>
+                    <p>⭐ <strong>Совет:</strong> Используй VS Code или онлайн-песочницы.</p>
                 </div>
             </div>
         </div>
@@ -343,13 +313,10 @@
                     <li><strong>VS Code / Sublime Text</strong> → создай файл с расширением <code>.html</code> или <code>.js</code>.</li>
                     <li><strong>Сохраняй через Ctrl+S (Cmd+S)</strong> — важная привычка.</li>
                     <li><strong>HTML + JS:</strong> дважды кликни по <code>index.html</code> → откроется в браузере.</li>
-                    <li><strong>Node.js:</strong> сохрани <code>script.js</code>, запусти через <code>node script.js</code>.</li>
                 </ul>
-                <div class="code-block">
-                    // Файл main.js<br>
-                    let userName = "Елена";<br>
-                    console.log("Привет, " + userName);
-                </div>
+                <div class="code-block">// Файл main.js
+let userName = "Елена";
+console.log("Привет, " + userName);</div>
                 <p>⚠️ После изменений сохраняй файл и перезагружай страницу (F5).</p>
             </div>
         </div>
@@ -358,24 +325,26 @@
         <div class="slide">
             <div class="slide-content">
                 <h2>📌 Комментарии — объясняем код</h2>
-                <p>Комментарии не выполняются, они для людей. Помогают понять логику.</p>
+                <p>Комментарии не выполняются, используются для пояснения и помогают понять логику.</p>
                 <div class="card-grid">
                     <div class="card">
                         <h3>// Однострочный</h3>
-                        <div class="code-block">// Это комментарий<br>let x = 10; // пояснение</div>
+                        <div class="code-block">// Это комментарий
+let x = 10; // пояснение</div>
                     </div>
                     <div class="card">
                         <h3>/* Многострочный */</h3>
-                        <div class="code-block">/*<br>  Можно писать<br>  несколько строк<br>*/</div>
+                        <div class="code-block">/*
+  Можно писать
+  несколько строк
+*/</div>
                     </div>
                 </div>
                 <div class="example-block">
                     <p>💡 Зачем? Документировать сложные участки, временно отключать код.</p>
-                    <div class="code-block">
-                        let total = 100;<br>
-                        // total = total + 50; ← этот код временно не работает<br>
-                        console.log(total); // Выведет 100
-                    </div>
+                    <div class="code-block">let total = 100;
+// total = total + 50; ← этот код временно не работает
+console.log(total); // Выведет 100</div>
                 </div>
             </div>
         </div>
@@ -384,31 +353,27 @@
         <div class="slide">
             <div class="slide-content">
                 <h2>📦 Переменные — контейнеры для данных</h2>
-                <p>Переменная хранит значение (число, текст, true/false). Это как коробка с именем.</p>
-                <div class="code-block">
-                    let возраст = 25;<br>
-                    let имя = "Артем";<br>
-                    let isStudent = true;
-                </div>
+                <p>Переменная хранит значение (число, текст, true/false).</p>
+                <div class="code-block">let возраст = 25;
+let имя = "Артем";
+let isStudent = true;</div>
                 <h3>Как создать переменную в JS?</h3>
                 <ul>
                     <li><code>let</code> — современный стандарт (значение можно менять).</li>
                     <li><code>const</code> — константа, нельзя переназначить.</li>
                     <li><code>var</code> — старый способ (лучше не использовать).</li>
                 </ul>
-                <div class="code-block">
-                    let city = "Москва";<br>
-                    const PI = 3.14159;<br>
-                    city = "Санкт-Петербург"; // ✅ можно<br>
-                    // PI = 3.14; ❌ Ошибка!
-                </div>
+                <div class="code-block">let city = "Москва";
+const PI = 3.14159;
+city = "Санкт-Петербург"; // ✅ можно
+// PI = 3.14; ❌ Ошибка!</div>
             </div>
         </div>
 
         <!-- Слайд 6: Правила имен переменных -->
         <div class="slide">
             <div class="slide-content">
-                <h2>✏️ Как называть переменные (примеры)</h2>
+                <h2>✏️ Именование переменных</h2>
                 <ul>
                     <li>Имя может содержать буквы, цифры, символы <code>$</code> и <code>_</code>.</li>
                     <li>Не может начинаться с цифры.</li>
@@ -417,16 +382,12 @@
                 </ul>
                 <div class="example-block">
                     <p>✅ <strong>Правильные имена:</strong></p>
-                    <div class="code-block">
-                        let firstName = "Ольга";<br>
-                        let _private = 123;<br>
-                        let score2025 = 99;
-                    </div>
+                    <div class="code-block">let firstName = "Ольга";
+let _private = 123;
+let score2025 = 99;</div>
                     <p>❌ <strong>Неправильные имена:</strong></p>
-                    <div class="code-block">
-                        // let 1stPlace = "gold";   // ошибка: начинается с цифры<br>
-                        // let my-name = "js";      // дефис не разрешен
-                    </div>
+                    <div class="code-block">// let 1stPlace = "gold";   // ошибка: начинается с цифры
+// let my-name = "js";      // дефис не разрешен</div>
                 </div>
             </div>
         </div>
@@ -434,26 +395,24 @@
         <!-- Слайд 7: Живой пример с переменными -->
         <div class="slide">
             <div class="slide-content">
-                <h2>🎯 Живой пример: переменные в действии</h2>
-                <div class="code-block">
-                    // Объявляем переменные<br>
-                    let product = "Ноутбук";<br>
-                    let price = 75000;<br>
-                    let discount = 0.15;<br>
-                    let finalPrice = price - (price * discount);<br><br>
-                    console.log("Товар: " + product);<br>
-                    console.log("Цена со скидкой: " + finalPrice + " ₽");<br><br>
-                    price = 82000;<br>
-                    finalPrice = price - (price * discount);<br>
-                    console.log("Новая финальная цена: " + finalPrice);
-                </div>
+                <h2>🎯 Разберем пример</h2>
+                <div class="code-block">// Объявляем переменные
+let product = "Ноутбук";
+let price = 75000;
+let discount = 0.15;
+let finalPrice = price - (price * discount);
+
+console.log("Товар: " + product);
+console.log("Цена со скидкой: " + finalPrice + " ₽");
+
+price = 82000;
+finalPrice = price - (price * discount);
+console.log("Новая финальная цена: " + finalPrice);</div>
                 <div class="example-block">
                     <p>📢 В консоли браузера (F12):</p>
-                    <div class="code-block">
-                        Товар: Ноутбук<br>
-                        Цена со скидкой: 63750 ₽<br>
-                        Новая финальная цена: 69700 ₽
-                    </div>
+                    <div class="code-block">Товар: Ноутбук
+Цена со скидкой: 63750 ₽
+Новая финальная цена: 69700 ₽</div>
                 </div>
             </div>
         </div>
@@ -465,25 +424,22 @@
                 <div class="card-grid">
                     <div class="card">
                         <h3>let (изменяемая)</h3>
-                        <div class="code-block">
-                            let count = 0;<br>
-                            count = count + 1;   // ✅<br>
-                            count = 100;         // ✅
-                        </div>
+                        <div class="code-block">let count = 0;
+count = count + 1;   // ✅
+count = 100;         // ✅</div>
                         <p>Используй, если значение будет меняться.</p>
                     </div>
                     <div class="card">
                         <h3>const (неизменяемая)</h3>
-                        <div class="code-block">
-                            const birthYear = 1995;<br>
-                            // birthYear = 2000; ❌ Ошибка!
-                        </div>
+                        <div class="code-block">const birthYear = 1995;
+// birthYear = 2000; ❌ Ошибка!</div>
                         <p>Идеально для чисел, строк, которые не должны меняться.</p>
                     </div>
                 </div>
                 <div class="example-block">
                     <p>🧠 <strong>Важно:</strong> const защищает от случайного переназначения — меньше багов!</p>
-                    <div class="code-block">const COLOR_RED = "#FF0000";<br>let userChoice = COLOR_RED;</div>
+                    <div class="code-block">const COLOR_RED = "#FF0000";
+let userChoice = COLOR_RED;</div>
                 </div>
             </div>
         </div>
@@ -499,12 +455,10 @@
                     <li><strong>undefined</strong> — значение не задано: <code>let x;</code></li>
                     <li><strong>null</strong> — «пусто», намеренное отсутствие.</li>
                 </ul>
-                <div class="code-block">
-                    let price = 99.9;           // число<br>
-                    let message = "Hello!";     // строка<br>
-                    let isOpen = false;         // булево<br>
-                    let data;                   // undefined
-                </div>
+                <div class="code-block">let price = 99.9;           // число
+let message = "Hello!";     // строка
+let isOpen = false;         // булево
+let data;                   // undefined</div>
                 <div class="example-block">
                     <p>🔍 Узнать тип переменной через <code>typeof</code>:</p>
                     <div class="code-block">console.log(typeof price);   // "number"</div>
@@ -515,7 +469,7 @@
         <!-- Слайд 10: Частые ошибки новичков -->
         <div class="slide">
             <div class="slide-content">
-                <h2>⚠️ Частые ошибки новичков</h2>
+                <h2>⚠️ Частые ошибки</h2>
                 <ul>
                     <li><strong>Не объявили переменную</strong> → ReferenceError</li>
                     <li><strong>Использовать переменную до объявления</strong> (временная мертвая зона)</li>
@@ -524,12 +478,10 @@
                 </ul>
                 <div class="example-block">
                     <p>❌ Пример ошибки:</p>
-                    <div class="code-block">
-                        // забыли let/const<br>
-                        city = "Paris";  // плохая практика<br>
-                        // правильно:<br>
-                        let city = "Paris";
-                    </div>
+                    <div class="code-block">// забыли let/const
+city = "Paris";  // плохая практика
+// правильно:
+let city = "Paris";</div>
                     <p>✅ Всегда используй <code>'use strict'</code> или пиши let/const.</p>
                 </div>
             </div>
@@ -538,21 +490,21 @@
         <!-- Слайд 11: Твой первый скрипт -->
         <div class="slide">
             <div class="slide-content">
-                <h2>🧪 Твой первый скрипт — попробуй!</h2>
+                <h2>🧪 Первый скрипт</h2>
                 <p>Открой консоль браузера (F12) и скопируй этот код:</p>
-                <div class="code-block">
-                    // Создаем переменные о себе<br>
-                    let myName = "Твое имя";<br>
-                    let myAge = 20;<br>
-                    let hobby = "JavaScript";<br><br>
-                    console.log("Привет! Меня зовут " + myName);<br>
-                    console.log("Мне " + myAge + " лет");<br>
-                    console.log("Я люблю " + hobby);<br><br>
-                    myAge = myAge + 1;<br>
-                    console.log("В следующем году будет " + myAge);
-                </div>
+                <div class="code-block">// Создаем переменные о себе
+let myName = "Твое имя";
+let myAge = 20;
+let hobby = "JavaScript";
+
+console.log("Привет! Меня зовут " + myName);
+console.log("Мне " + myAge + " лет");
+console.log("Я люблю " + hobby);
+
+myAge = myAge + 1;
+console.log("В следующем году будет " + myAge);</div>
                 <div class="example-block">
-                    <p>🎉 <strong>Итог:</strong> Ты объявил переменные, присвоил значения и вывел в консоль!</p>
+                    <p>🎉 <strong>Итог:</strong> вывод результатов в консоль</p>
                 </div>
             </div>
         </div>
@@ -564,11 +516,13 @@
                 <div class="card-grid">
                     <div class="card">
                         <h3>Создание переменной</h3>
-                        <div class="code-block">let имя = значение;<br>const ИМЯ = значение;</div>
+                        <div class="code-block">let имя = значение;
+const ИМЯ = значение;</div>
                     </div>
                     <div class="card">
                         <h3>Примеры</h3>
-                        <div class="code-block">let color = "синий";<br>const MAX_SIZE = 100;</div>
+                        <div class="code-block">let color = "синий";
+const MAX_SIZE = 100;</div>
                     </div>
                 </div>
                 <hr>
@@ -578,28 +532,137 @@
                     <li>💬 Комментарии: // и /* */</li>
                     <li>📦 Переменные: let / const, camelCase</li>
                 </ul>
+               
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-content">
+                <span class="badge">Модальное окно</span>
+                <span class="badge">Вывод сообщения</span>
+                <h2>🔔 alert() — уведомление пользователя</h2>
+                <p>Функция <code>alert(сообщение)</code> показывает модальное окно с текстом и кнопкой <strong>«ОК»</strong>. Выполнение скрипта приостанавливается, пока пользователь не закроет окно.</p>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Пример кода</h3>
+                        <div class="code-block">alert("Добро пожаловать в JavaScript!");
+
+let score = 100;
+alert("Ваш счёт: " + score);</div>
+                        <p>Возвращает <code>undefined</code> — данные от пользователя не получает.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Как выглядит окно</h3>
+                        <div class="modal-preview">
+                            <div class="modal-title">Страница говорит</div>
+                            <div class="modal-message">Ваш счёт: 100</div>
+                            <div class="modal-actions">
+                                <span class="modal-btn-primary">ОК</span>
+                            </div>
+                        </div>
+                        <p>Удобно для быстрой проверки значений и простых уведомлений.</p>
+                    </div>
+                </div>
+
                 <div class="example-block">
-                    <p>⭐ <strong>Золотое правило:</strong> читаемый код — счастливый разработчик!</p>
+                    <p>⚠️ <strong>Важно:</strong> <code>alert()</code> блокирует вкладку браузера до нажатия «ОК», поэтому в реальных интерфейсах вместо него обычно используют кастомные уведомления на странице.</p>
                 </div>
             </div>
         </div>
 
+        <!-- Слайд 2: prompt() -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="badge">Модальное окно</span>
+                <span class="badge">Ввод данных</span>
+                <h2>⌨️ prompt() — ввод текста от пользователя</h2>
+                <p>Функция <code>prompt(вопрос, значениеПоУмолчанию)</code> выводит окно с текстовым полем и возвращает введённую строку.</p>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Пример кода</h3>
+                        <div class="code-block">let userName = prompt("Как вас зовут?", "Гость");
+console.log("Привет, " + userName);
+
+// Ввод числа всегда приходит как строка!
+let ageInput = prompt("Сколько вам лет?");
+let age = Number(ageInput);</div>
+                    </div>
+                    <div class="card">
+                        <h3>Как выглядит окно</h3>
+                        <div class="modal-preview">
+                            <div class="modal-title">Страница говорит</div>
+                            <div class="modal-message">Как вас зовут?</div>
+                            <div class="modal-input-mock">Гость</div>
+                            <div class="modal-actions">
+                                <span class="modal-btn-secondary">Отмена</span>
+                                <span class="modal-btn-primary">ОК</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-block">
+                    <p>📌 <strong>Что возвращает <code>prompt()</code>:</strong></p>
+                    <ul>
+                        <li><strong>Строку (<code>string</code>)</strong> — если пользователь ввёл текст и нажал «ОК» (например, <code>"25"</code>).</li>
+                        <li><strong>Пустую строку (<code>""</code>)</strong> — если нажал «ОК», ничего не написав.</li>
+                        <li><strong><code>null</code></strong> — если нажал «Отмена» или закрыл окно.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Слайд 3: confirm() -->
+        <div class="slide">
+            <div class="slide-content">
+                <span class="badge">Модальное окно</span>
+                <span class="badge">Логический выбор</span>
+                <h2>✅ confirm() — подтверждение действия</h2>
+                <p>Функция <code>confirm(вопрос)</code> показывает окно с кнопками <strong>«ОК»</strong> и <strong>«Отмена»</strong> и возвращает булево значение (<code>true</code> или <code>false</code>).</p>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Пример кода</h3>
+                        <div class="code-block">let isConfirmed = confirm("Удалить черновик?");
+
+if (isConfirmed) {
+    console.log("Черновик удалён");
+} else {
+    console.log("Действие отменено");
+}</div>
+                    </div>
+                    <div class="card">
+                        <h3>Как выглядит окно</h3>
+                        <div class="modal-preview">
+                            <div class="modal-title">Страница говорит</div>
+                            <div class="modal-message">Удалить черновик?</div>
+                            <div class="modal-actions">
+                                <span class="modal-btn-secondary">Отмена</span>
+                                <span class="modal-btn-primary">ОК</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-block">
+                    <p>🔄 <strong>Итог по трём функциям:</strong> <code>alert()</code> сообщает, <code>prompt()</code> получает строку или <code>null</code>, а <code>confirm()</code> возвращает <code>true</code> («ОК») либо <code>false</code> («Отмена»).</p>
+                </div>
+            </div>
+        </div>
         <!-- Слайд 13: Бонус - prompt интерактив -->
         <div class="slide">
             <div class="slide-content">
                 <h2>✨ Бонус: меняем переменные через prompt()</h2>
                 <p>Вставь в консоль браузера и введи своё имя:</p>
-                <div class="code-block">
-                    let userName = prompt("Как тебя зовут?");<br>
-                    let greeting = "Привет, " + userName + "! Добро пожаловать в JS!";<br>
-                    console.log(greeting);<br>
-                    alert(greeting);
-                </div>
+                <div class="code-block">let userName = prompt("Как тебя зовут?");
+let greeting = "Привет, " + userName + "! Добро пожаловать в JS!";
+console.log(greeting);
+alert(greeting);</div>
                 <div class="example-block">
                     <p>✅ Это показывает, как переменные работают с пользовательским вводом.</p>
                     <p>🔄 <strong>Итог:</strong> переменные хранят данные, которые можно использовать, изменять и показывать.</p>
                 </div>
-                <!-- Маленькая сетка для эстетики -->
                 <div class="grid-demo two-col" style="margin-top: 20px;">
                     <div>✨ Гибкость JS</div>
                     <div>📐 Простота переменных</div>
@@ -610,22 +673,46 @@
 
     <!-- Навигация -->
     <div class="nav-controls">
-        <button id="prevBtn">◀ Назад</button>
-        <button id="nextBtn">Вперед ▶</button>
+        <button class="nav-btn" id="prevBtn">◀ Назад</button>
+        <button class="nav-btn" id="nextBtn">Вперед ▶</button>
     </div>
-    <div class="slide-number" id="slideCounter">Слайд 1 / 13</div>
+    <div class="slide-number" id="slideCounter">
+        Слайд <input type="number" id="slideInput" class="slide-input" min="1" value="1" title="Введите номер слайда и нажмите Enter"> / <span id="totalSlidesSpan">1</span>
+    </div>
 </div>
 
 <script>
     const slides = document.querySelectorAll('.slide');
     const slidesContainer = document.getElementById('slidesContainer');
-    let currentIndex = 0;
     const totalSlides = slides.length;
+    const STORAGE_KEY = 'jsTheoryPresentationSlideIndex';
+    let currentIndex = 0;
+
+    const slideInput = document.getElementById('slideInput');
+    const totalSlidesSpan = document.getElementById('totalSlidesSpan');
+
+    function normalizeCodeBlocks(root) {
+        root.querySelectorAll('.code-block, pre').forEach(el => {
+            const lines = el.textContent.split('\n');
+            while (lines.length && lines[0].trim() === '') lines.shift();
+            while (lines.length && lines[lines.length - 1].trim() === '') lines.pop();
+            if (lines.length) {
+                lines[0] = lines[0].replace(/^\s+/, '');
+            }
+            el.textContent = lines.join('\n');
+        });
+    }
+
+    function saveSlideIndex() {
+        try {
+            localStorage.setItem(STORAGE_KEY, String(currentIndex));
+        } catch (e) { }
+    }
 
     function updateSlide() {
-        const offset = -currentIndex * 100;
-        slidesContainer.style.transform = `translateX(${offset}%)`;
-        document.getElementById('slideCounter').innerText = `Слайд ${currentIndex+1} / ${totalSlides}`;
+        slidesContainer.style.transform = `translateX(${-currentIndex * 100}%)`;
+        slideInput.value = currentIndex + 1;
+        saveSlideIndex();
     }
 
     function nextSlide() {
@@ -646,9 +733,52 @@
     document.getElementById('prevBtn').addEventListener('click', prevSlide);
 
     window.addEventListener('keydown', (e) => {
+        if (document.activeElement === slideInput) return;
         if (e.key === 'ArrowRight') nextSlide();
         if (e.key === 'ArrowLeft') prevSlide();
     });
+
+    function goToSlide(n) {
+        n = parseInt(n, 10);
+        if (isNaN(n)) {
+            slideInput.value = currentIndex + 1;
+            return;
+        }
+        n = Math.min(Math.max(n, 1), totalSlides);
+        currentIndex = n - 1;
+        updateSlide();
+    }
+
+    slideInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            goToSlide(slideInput.value);
+            slideInput.blur();
+        } else if (e.key === 'Escape') {
+            slideInput.value = currentIndex + 1;
+            slideInput.blur();
+        }
+    });
+
+    slideInput.addEventListener('blur', () => {
+        goToSlide(slideInput.value);
+    });
+
+    slideInput.addEventListener('focus', () => {
+        slideInput.select();
+    });
+
+    normalizeCodeBlocks(slidesContainer);
+    totalSlidesSpan.textContent = totalSlides;
+
+    let savedIndex = NaN;
+    try {
+        savedIndex = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+    } catch (e) { }
+
+    if (Number.isInteger(savedIndex) && savedIndex >= 0 && savedIndex < totalSlides) {
+        currentIndex = savedIndex;
+    }
 
     updateSlide();
 </script>
